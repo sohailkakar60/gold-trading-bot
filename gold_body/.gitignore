@@ -1,0 +1,8 @@
+secrets.yaml
+STOP
+logs/*.log
+logs/*.csv
+logs/state.json
+__pycache__/
+.venv/
+*.pyc

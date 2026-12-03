@@ -1,0 +1,66 @@
+# ============================================================
+#  ALL NUMBERS LIVE HERE. Never change numbers inside the code.
+#  Times are BROKER SERVER TIME (the time shown in MT5).
+# ============================================================
+
+# ---- Market ----
+symbol: XAUUSD            # exact name from your broker (check Market Watch in MT5)
+magic_number: 20261130    # tag on our trades so the bot only touches its own trades
+slippage_points: 30       # how much price movement we accept when sending an order
+
+# ---- Safety switch for real money ----
+allow_live_account: false # false = bot REFUSES to start on a real account. Only change after Section 16 checklist.
+
+# ---- Where the signal comes from ----
+# model      = teammate's AI model (normal use)
+# test_buy   = always BUY  (DEMO ONLY, for chaos tests)
+# test_sell  = always SELL (DEMO ONLY, for chaos tests)
+signal_source: model
+min_confidence: 0.60      # extra check on top of the model's own threshold
+
+# ---- Risk per trade ----
+risk_percent: 0.02         # risk 0.5% of balance per trade. NEVER above max_risk_percent
+max_risk_percent: 1.0
+# Must match the model's config.yaml (tp_atr / sl_atr) because the model was TRAINED with these.
+sl_atr: 1.5               # Stop Loss   = 1.5 x ATR away
+tp_atr: 1.5               # Take Profit = 1.5 x ATR away
+max_open_trades: 1
+break_even_at_r: 0        # 0 = off. Example 1.0 = move SL to entry once profit = 1 x risk
+
+# ---- Daily limits ----
+daily_profit_target: 50   # stop for the day at +$50
+daily_loss_limit: 25      # stop for the day at -$25
+max_trades_per_day: 4
+max_losses_in_row: 3        # pause for the day after 3 losses in a row
+cooldown_hours_after_loss: 2
+on_target_hit: let_open_finish   # or: close_all
+
+# ---- Total protection ----
+max_drawdown_percent: 8   # stop COMPLETELY if equity falls 8% from its peak
+close_on_drawdown: true   # close open trades when the drawdown kill switch fires
+close_on_kill_file: false # when STOP file is created: true = also close open trades
+
+# ---- Filters ----
+max_spread_price: 0.50    # skip if spread (ask - bid) is wider than $0.50
+use_h4_filter: true        # H4 trend must agree with the signal
+h4_sma_period: 50
+max_atr_ratio: 2.5        # skip if current ATR is more than 2.5x its recent average (too wild)
+min_atr_ratio: 0.4        # skip if market is dead quiet
+news_minutes_before: 30
+news_minutes_after: 30
+news_times:               # broker time, format "YYYY-MM-DD HH:MM". Add US CPI, NFP, FOMC here.
+  # - "2026-12-04 15:30"
+avoid_hours: [23, 0]      # rollover hours (no new trades)
+friday_last_entry_hour: 20   # no new trades on Friday from this hour
+friday_close_hour: 22        # close open trades on Friday at this hour (set 99 to turn off)
+
+# ---- Main loop ----
+candles_to_fetch: 500
+h4_candles_to_fetch: 120
+loop_sleep_seconds: 20
+test_candle_seconds: 0
+max_connection_failures: 5   # after this many failures in a row: alert and stop
+
+# ---- Alerts (Telegram). Put real values in secrets.yaml, NOT here ----
+telegram_token: ""
+telegram_chat_id: ""

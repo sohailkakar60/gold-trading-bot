@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "goldmodel"
+version = "0.1.0"
+description = "XAUUSD signal model (XGBoost) for the AI gold trading bot"
+requires-python = ">=3.10"
+dependencies = ["pandas", "numpy", "scikit-learn", "xgboost", "joblib", "pyyaml"]
+
+[tool.setuptools]
+packages = ["goldmodel"]

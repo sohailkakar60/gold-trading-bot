@@ -1,0 +1,13 @@
+12882 usable candles. Each window: train 5796, validate 1030, test 1030
+
+window  test period                trades   win%   avg R profit f.
+1       2025-11-03 to 2026-01-09       41    66%    0.29      1.84
+2       2026-01-09 to 2026-03-18       45    64%    0.27      1.76
+3       2026-03-18 to 2026-05-21      117    55%    0.08      1.19
+4       2026-05-21 to 2026-07-31      103    52%    0.03      1.05
+5       2026-07-31 to 2026-10-05       85    55%    0.10      1.21
+
+ALL WINDOWS TOGETHER: 391 trades | average +0.12R per trade | profit factor 1.262 | worst drawdown 10.51R
+Windows with a positive average: 5 of 5
+95% range for the average result: +0.02R to +0.21R | chance the true edge is above zero: 99%
+VERDICT: consistent across windows. Promising, but confirm on demo trading.

@@ -1,0 +1,63 @@
+{
+  "version": "20261130-103736",
+  "algorithm": "xgboost",
+  "features": [
+    "rsi",
+    "macd",
+    "macd_signal",
+    "macd_hist",
+    "dist_sma20",
+    "dist_sma50",
+    "dist_sma200",
+    "slope_sma50",
+    "ret_1",
+    "ret_4",
+    "ret_12",
+    "body",
+    "upper_wick",
+    "lower_wick",
+    "range_atr",
+    "atr_ratio",
+    "dist_high20",
+    "dist_low20",
+    "vol_ratio",
+    "hour_sin",
+    "hour_cos",
+    "dow"
+  ],
+  "classes": {
+    "0": "HOLD",
+    "1": "BUY",
+    "2": "SELL"
+  },
+  "confidence_threshold": 0.6,
+  "tp_atr": 1.5,
+  "sl_atr": 1.5,
+  "horizon_bars": 24,
+  "atr_period": 14,
+  "min_candles": 250,
+  "trained_from": "2019-04-22 06:00:00",
+  "trained_to": "2024-08-08 02:00:00",
+  "test_from": "2025-09-29 19:00:00",
+  "test_to": "2026-11-27 02:00:00",
+  "test_model": {
+    "trades": 55,
+    "win_rate": 0.509,
+    "avg_win_R": 0.99,
+    "avg_loss_R": -0.976,
+    "expectancy_R": 0.025,
+    "profit_factor": 1.052,
+    "total_R": 1.37,
+    "max_drawdown_R": 7.24
+  },
+  "test_baseline": {
+    "trades": 20,
+    "win_rate": 0.45,
+    "avg_win_R": 0.882,
+    "avg_loss_R": -1.011,
+    "expectancy_R": -0.159,
+    "profit_factor": 0.713,
+    "total_R": -3.19,
+    "max_drawdown_R": 6.16
+  }
+}

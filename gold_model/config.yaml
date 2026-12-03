@@ -1,0 +1,28 @@
+# All model settings live here. Change numbers here, not in the code.
+# algorithm: xgboost (default), hist_gb (scikit-learn, works everywhere) or auto
+# (options: auto, xgboost, hist_gb)
+algorithm: xgboost
+
+# feature_set: v1 = original, v2 = adds 4-hour and daily trend + trend strength,
+# v2_macro = v2 + dollar index and yields (needs data/macro_daily.csv, research only)
+feature_set: v1
+macro_csv: data/macro_daily.csv
+
+symbol: XAUUSD
+timeframe: H1
+data_csv: data/XAUUSD_H1.csv
+
+atr_period: 14
+tp_atr: 1.5            # take profit = 1.5 x ATR
+sl_atr: 1.5            # stop loss  = 1.5 x ATR
+horizon_bars: 24       # how long a trade may stay open (candles)
+
+train_frac: 0.70       # oldest 70% = train
+val_frac: 0.15         # next 15% = validation, newest 15% = final test
+
+confidence_threshold: 0.55   # default; train.py tunes it on validation data
+spread_price: 0.30           # gold spread in dollars per ounce (check your broker!)
+min_candles: 250             # signal agent needs at least this many closed candles
+
+model_path: models/xgb_model.joblib
+meta_path: models/meta.json

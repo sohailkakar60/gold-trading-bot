@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Mac / editors
+.DS_Store
+.vscode/
+
+# Never upload secrets
+.env
+*.pem
+
+# Data and trained models are not uploaded (share them privately; retrain with the commands in README)
+data/*.csv
+models/*.joblib
